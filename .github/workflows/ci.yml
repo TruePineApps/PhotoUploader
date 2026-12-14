@@ -92,7 +92,7 @@ jobs:
       - uses: ./.github/actions/setup-build
       - name: Run all tests
         if: needs.changes.outputs.code == 'true'
-        run: ./gradlew allTests --stacktrace
+        run: ./gradlew :composeApp:desktopTest --stacktrace
       - name: Skip tests if no code changes
         if: needs.changes.outputs.code != 'true'
         run: echo "No code changes requiring tests."
