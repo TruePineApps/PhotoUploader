@@ -69,8 +69,8 @@ The release workflow is triggered **only** when an annotated tag matching `vMAJO
    - Signs `SHA256SUMS.txt` with the GPG release subkey (`SHA256SUMS.txt.asc`).
 6. **Publish (`publish`)**:
    - Attests build provenance.
-   - Creates a draft GitHub Release and uploads all distribution files.
-   - Uploads distribution files and `latest.json` to the cPanel hosting server via SCP using a dedicated SSH deployment key (`WEBSITE_SSH_KEY`) and host key pinning (`WEBSITE_KNOWN_HOSTS`).
+   - Creates a draft GitHub Release with all distribution assets.
+   - Uploads installers to the sibling `protected_files/` directory, and signatures, checksums, the public release key, and `latest.json` to `downloads/` on the cPanel server using a dedicated SSH deployment key (`WEBSITE_SSH_KEY`) and host key pinning (`WEBSITE_KNOWN_HOSTS`). Website and GitHub downloads have separate counters.
    - Publishes the GitHub Release.
 
 ---

@@ -62,7 +62,7 @@ Items added under **Settings → Environments → release** are split into two c
 | `WEBSITE_HOST`                                                      | publish                                 | Hostname or IP address of the cPanel server.                                                                                                                                |
 | `WEBSITE_USER`                                                      | publish                                 | SSH username on cPanel.                                                                                                                                                     |
 | `WEBSITE_PORT`                                                      | publish                                 | SSH port (`22` or the custom cPanel SSH port).                                                                                                                              |
-| `WEBSITE_DOWNLOAD_DIR`                                              | publish                                 | Absolute download directory, e.g. `/home/USER/public_html/photouploader/downloads`.                                                                                         |
+| `WEBSITE_DOWNLOAD_DIR`                                              | publish                                 | Absolute path ending in `/downloads`, e.g. `/home/USER/apps/photouploader/downloads`; the workflow places installers in its sibling `protected_files/` directory. |
 
 The four `WEBSITE_*` connection values are secrets on purpose: `release.yml` reads them as `secrets.*`, and as
 variables they would publish your SSH host, username and server path in the logs of a public repository.
@@ -368,8 +368,7 @@ scp -i photouploader_deploy -P "$PORT" -o IdentitiesOnly=yes test.txt "$USER@$HO
 ```
 
 Run `ssh -i photouploader_deploy -p "$PORT" "$USER@$HOST"` to login the remote server.
-`pwd` prints your home directory, which must be equal to the start of `WEBSITE_DOWNLOAD_DIR`. Delete `test.txt` on the
-server afterward. If the login asks for a password, the key was not authorized in step 2.
+`pwd` prints your home directory. Set `WEBSITE_DOWNLOAD_DIR` to the absolute path `<home>/apps/photouploader/downloads`; the release workflow also requires write access to the sibling `<home>/apps/photouploader/protected_files` directory. Delete `test.txt` on the server afterward. If the login asks for a password, the key was not authorized in step 2.
 Run `exit` to come back to the local machine.
 
 **Step 6: pin the server (`WEBSITE_KNOWN_HOSTS`).**

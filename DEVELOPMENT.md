@@ -130,7 +130,7 @@ Tags are protected and cannot be moved or deleted. If a job fails, use **Re-run 
     - **Windows**: `:desktopApp:packageReleaseMsi`, then SignPath Foundation signing. When `WINDOWS_SIGNING` = `signpath`, the job submits the MSI and **waits up to 3 h for manual approval**. To approve: click the link in your notification email or log into [signpath.org](https://signpath.org) → **Signing Requests** → click **Approve**. (While `WINDOWS_SIGNING` remains unset, the MSI is published unsigned immediately).
     - **macOS** (both Apple Silicon (arm64) and Intel (x64)): `:desktopApp:packageReleaseDmg` with Developer ID signing, then notarization with `xcrun notarytool` (App Store Connect API key) and stapling.
 4. **Checksums**: `SHA256SUMS.txt` over the final files, signed with the GPG release key (`SHA256SUMS.txt.asc`).
-5. **Publish**: build provenance attestation, draft GitHub Release with all files, `scp` to the cPanel download directory plus an updated `latest.json` (versions and hashes), then the GitHub Release is published.
+5. **Publish**: attest build provenance, create a draft GitHub Release with all distribution assets, upload installer binaries to the server's `protected_files` directory and verification files plus `latest.json` to `downloads`, then publish the GitHub Release. Website and GitHub downloads are counted separately.
 
 
 ---
