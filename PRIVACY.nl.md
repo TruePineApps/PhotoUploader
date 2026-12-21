@@ -103,16 +103,25 @@ Omdat de App momenteel de status "Testen" heeft in de Google Cloud Console, geld
 
 ---
 
-### 9. Gegevensbeveiliging
+### 9. Contact met de website van True Pine Apps
+
+De App neemt bij het opstarten contact op met `truepineapps.com` om te controleren of dit privacybeleid is bijgewerkt.
+Als de controle niet kan worden uitgevoerd vanwege een netwerkprobleem, gaat de App normaal verder en probeert zij de controle bij een later opstarten opnieuw.
+
+Dit verzoek wordt uitsluitend gedaan om te controleren of er beschikbare updates zijn. Er worden geen persoonsgegevens toegevoegd, maar uw IP-adres wordt als onderdeel van deze communicatie noodzakelijkerwijs verzonden. Onze applicatie verzamelt of bewaart geen IP-adressen. De hostingprovider kan technische toegangslogboeken echter verwerken voor operationele en beveiligingsdoeleinden.
+
+---
+
+### 10. Gegevensbeveiliging
 
 - **Gegevensgebruik en AI:** De App is een automatiseringstool die uw foto's rechtstreeks van uw apparaat naar Google Photos verplaatst. Omdat de Ontwikkelaar geen toegang heeft tot uw foto-inhoud, worden er geen gegevens gebruikt voor reclame, profilering of voor het trainen van kunstmatige intelligentie (AI)-modellen. Houd er rekening mee dat zodra uw foto's bij Google zijn opgeslagen, het gebruik ervan wordt beheerst door het [Privacybeleid van Google](https://policies.google.com/privacy). Dit omvat elk potentieel gebruik van gegevens door Google voor zijn eigen AI-training, waarover de Ontwikkelaar geen controle heeft.
 - **Authenticatietokens:** OAuth-vernieuwingstokens worden veilig opgeslagen op uw lokale apparaat. De Ontwikkelaar heeft nooit toegang tot uw Google-wachtwoord of uw inlogtokens.
-- **Communicatie en opslag:** Uw e-mailadres wordt gebruikt om uw testtoegang te beheren, u op de hoogte te stellen van wijzigingen in uw toegangsstatus, en wordt opgeslagen in Google Cloud Console als onderdeel van de testerslijst. Het wordt niet gebruikt voor marketingdoeleinden. Zie paragraaf 5 voor de rol van Google bij de opslag van deze gegevens.
+- **Communicatie en opslag:** Uw e-mailadres wordt gebruikt om uw testtoegang te beheren, u op de hoogte te stellen van wijzigingen in uw toegangsstatus, en wordt opgeslagen in Google Cloud Console als onderdeel van de testerslijst. Het wordt niet gebruikt voor marketingdoeleinden. Google en True Pine Apps verwerken gegevens via hun respectieve diensten zoals beschreven in paragraaf 3 tot en met 9.
 - **Geautomatiseerde besluitvorming:** De App maakt geen gebruik van geautomatiseerde besluitvorming of profilering zoals gedefinieerd in [artikel 22 AVG](https://autoriteitpersoonsgegevens.nl/algemene-verordening-gegevensbescherming-avg#hoofdstuk-iii-rechten-van-de-betrokkene-artikel-22).
 
 ---
 
-### 10. Gegevensbeschermingseffectbeoordeling
+### 11. Gegevensbeschermingseffectbeoordeling
 
 De Ontwikkelaar heeft beoordeeld of een gegevensbeschermingseffectbeoordeling (GEB, of 'data protection impact assessment', DPIA) vereist is op grond van [artikel 35 AVG](https://autoriteitpersoonsgegevens.nl/algemene-verordening-gegevensbescherming-avg#hoofdstuk-iv-verwerkingsverantwoordelijke-en-verwerker-artikel-35).
 
@@ -120,13 +129,14 @@ Gezien het feit dat:
 
 - de App foto's uitsluitend verwerkt op uw lokale apparaat,
 - de Ontwikkelaar geen toegang heeft tot de inhoud van uw foto's, en
-- de enige rechtstreeks verzamelde persoonsgegevens uw e-mailadres betreft, uitsluitend gebruikt voor het beheer van uw testtoegang,
+- de enige rechtstreeks verzamelde persoonsgegevens uw e-mailadres betreft, uitsluitend gebruikt voor het beheer van uw testtoegang, en
+- de controle op de website van True Pine Apps geen account-, foto-, OAuth- of gebruiksgegevens verzendt,
 
 wordt het niet waarschijnlijk geacht dat de verwerking een hoog risico voor uw rechten en vrijheden met zich meebrengt. Er is dan ook geen formele DPIA uitgevoerd. Deze beoordeling wordt herzien als de functionaliteit van de App wezenlijk wijzigt.
 
 ---
 
-### 11. Uw rechten onder de AVG
+### 12. Uw rechten onder de AVG
 
 Op grond van de AVG heeft u de volgende rechten met betrekking tot uw persoonsgegevens. Neem contact op met de Ontwikkelaar via **photouploader@truepine.com** om een van deze rechten uit te oefenen.
 
@@ -141,15 +151,15 @@ De Ontwikkelaar reageert op elk verzoek tot uitoefening van rechten binnen **Ã©Ã
 
 ---
 
-### 12. Wijzigingen in dit beleid
+### 13. Wijzigingen in dit beleid
 
-Als dit privacybeleid op een wezenlijke manier wordt gewijzigd, worden actieve testers minimaal **14 dagen voor** de inwerkingtreding op de hoogte gesteld via de App en per e-mail. Om meldingen in de App mogelijk te maken, neemt de App bij het opstarten contact op met truepineapps.com, uitsluitend om te controleren of het privacybeleid is bijgewerkt. Als de controle niet kan worden voltooid vanwege een netwerkprobleem, gaat de App normaal verder en probeert het opnieuw bij de volgende keer opstarten. Bij dit verzoek worden geen persoonsgegevens verzonden.
+Als dit privacybeleid op een wezenlijke manier wordt gewijzigd, worden actieve testers minimaal **14 dagen voor** de inwerkingtreding op de hoogte gesteld via de App en per e-mail. Om meldingen in de App mogelijk te maken, voert de App bij het opstarten de controle uit die in paragraaf 9 wordt beschreven.
 
 Het bijgewerkte beleid wordt ook gepubliceerd op [photouploader.truepineapps.com](https://photouploader.truepineapps.com) met een herziene ingangsdatum. Voortgezet gebruik van de App na de ingangsdatum geldt als aanvaarding van het bijgewerkte beleid.
 
 ---
 
-### 13. Contactgegevens
+### 14. Contactgegevens
 
 Voor vragen over dit beleid of om uw rechten uit te oefenen, kunt u contact opnemen met:
 

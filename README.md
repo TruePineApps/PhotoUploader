@@ -75,7 +75,7 @@ As a tool developed by **True Pine Apps** in the Netherlands, Photo Uploader is 
 *   **Limited Access:** The app only requests the minimum necessary Google Photos API scopes.
 *   **No Data Harvesting:** We do not collect, store, or sell your photo content or personal metadata.
 
-For more details, see our [Privacy Policy](PRIVACY.md) and [Terms of Service](TERMS.md).
+For full details, see our [Privacy Policy](PRIVACY.md) and [Terms of Service](TERMS.md).
 
 Disclaimer: This application is not officially affiliated with or endorsed by Google LLC. Google Photos is a trademark of Google LLC.
 
@@ -83,16 +83,11 @@ Disclaimer: This application is not officially affiliated with or endorsed by Go
 
 ## 🔏 Code Signing Policy
 
-Windows installers (.msi) of Photo Uploader are signed through SignPath Foundation. Free code signing is provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org). Every release is built by an automated GitHub Actions workflow from the source code in this repository, and each signing request is approved manually before it is signed.
+- **Windows:** Installer and application files are signed with SignPath Foundation once signing is enabled.
+- **macOS:** App bundles and `.dmg` disk images are signed with a Developer ID and notarized by Apple.
+- **Linux:** `.deb`, `.rpm`, and `.AppImage` packages and the `SHA256SUMS.txt` checksum list use GPG signatures.
 
-**Team roles**
-
-- Committers and reviewers: [True Pine Apps Team](https://github.com/orgs/TruePineApps/people)
-- Approvers: [Marcel van Heerwaarden](https://github.com/mvanheerwaarden)
-
-**Privacy policy**
-
-This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. For full details, see our [Privacy Policy](PRIVACY.md).
+For full details, team responsibilities, and the privacy statement, see our [Code Signing Policy](CODE_SIGNING_POLICY.md).
 
 ---
 

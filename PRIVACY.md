@@ -103,16 +103,25 @@ Because the App currently has "Testing" status in Google Cloud Console, the foll
 
 ---
 
-### 9. Data Security
+### 9. Contact with the True Pine Apps Website
+
+The App contacts `truepineapps.com` on launch to check whether this Privacy Policy has been updated.
+If the check cannot be completed because of a network issue, the App continues normally and retries the check on a later launch.
+
+This request is made only to check for available updates. No personal data is added, but your IP address is necessarily transmitted as part of this communication. Our application does not collect or store IP addresses. However, the hosting provider may process technical access logs for operational and security purposes.
+
+---
+
+### 10. Data Security
 
 - **Data Usage and AI:** The App is an automation tool that moves your photos directly from your device to Google Photos. Because the Developer has no access to your photo content, no data is used for advertising, profiling, or to train artificial intelligence (AI) models. Please be aware that once your photos are stored at Google, their use is governed by [Google’s Privacy Policy](https://policies.google.com/privacy). This includes any potential use of data by Google for its own AI training, which the Developer cannot control or change.
 - **Authentication Tokens:** OAuth refresh tokens are stored securely on your local device. The Developer never has access to your Google password or your login tokens.
-- **Communication and Storage:** Your email address is used to manage your testing access, send you access status updates, and is stored in Google Cloud Console as part of the testing whitelist. It will not be used for marketing. For Google's role in storing this data, see Section 5.
+- **Communication and Storage:** Your email address is used to manage your testing access, send you access status updates, and is stored in Google Cloud Console as part of the testing whitelist. It will not be used for marketing. Google and True Pine Apps process data through their respective services as described in Sections 3–9.
 - **Automated Decision-Making:** The App does not use automated decision-making or profiling as defined under [Article 22 GDPR](https://gdpr-info.eu/art-22-gdpr/).
 
 ---
 
-### 10. Data Protection Impact Assessment
+### 11. Data Protection Impact Assessment
 
 The Developer has assessed whether a Data Protection Impact Assessment (DPIA) is required under [Article 35 GDPR](https://gdpr-info.eu/art-35-gdpr/).
 
@@ -120,13 +129,14 @@ Given that:
 
 - the App processes photos exclusively on your local device,
 - the Developer does not have access to your photo content, and
-- the only personal data directly collected is your email address, used solely to manage your testing access,
+- the only personal data directly collected is your email address, used solely to manage your testing access, and
+- the True Pine Apps website check does not transmit account, photo, OAuth, or usage data,
 
 the processing is not considered likely to result in a high risk to your rights and freedoms. A formal DPIA has therefore not been conducted. This assessment will be revisited if the functionality of the App changes materially.
 
 ---
 
-### 11. Your Rights Under the GDPR
+### 12. Your Rights Under the GDPR
 
 Under the GDPR, you have the following rights regarding your personal data. To exercise any of these rights, contact the Developer at **photouploader@truepineapps.com**.
 
@@ -141,15 +151,15 @@ The Developer will respond to any rights request within **one month** of receipt
 
 ---
 
-### 12. Changes to This Policy
+### 13. Changes to This Policy
 
-If this Privacy Policy is updated in a material way, the Developer will notify active testers in the app and by email at least **14 days before** the changes take effect. To enable in-app notifications, the App contacts truepineapps.com on launch solely to check whether the Privacy Policy has been updated. If the check cannot be completed due to a network issue, the App will proceed normally and retry on the next launch. No personal data is transmitted in this request.
+If this Privacy Policy is updated in a material way, the Developer will notify active testers in the app and by email at least **14 days before** the changes take effect. To enable in-app notifications, the App performs the update check described in Section 9 on launch.
 
 The updated policy will also be published at [photouploader.truepineapps.com](https://photouploader.truepineapps.com) with a revised effective date. Continued use of the App after the effective date constitutes acceptance of the updated policy.
 
 ---
 
-### 13. Contact Information
+### 14. Contact Information
 
 For questions about this policy or to exercise your rights, contact:
 
