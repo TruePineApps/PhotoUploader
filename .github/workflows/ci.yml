@@ -57,7 +57,7 @@ jobs:
           echo "Changed files:"
           echo "$CHANGED_FILES"
 
-          if echo "$CHANGED_FILES" | grep -qE '^(buildSrc/|desktopApp/|composeApp/src/desktopMain/|gradle/|gradlew(\.bat)?$|.*\.gradle(\.kts)?$|settings\.gradle(\.kts)?$|gradle\.properties$|.*\.lockfile$|\.github/actions/setup-build/action\.yml$|scripts/package-appimage\.sh$|\.github/workflows/ci\.yml)'; then
+          if echo "$CHANGED_FILES" | grep -qE '^(buildSrc/|desktopApp/|composeApp/src/commonMain/|composeApp/src/desktopMain/|gradle/|gradlew(\.bat)?$|.*\.gradle(\.kts)?$|settings\.gradle(\.kts)?$|gradle\.properties$|.*\.lockfile$|\.github/actions/setup-build/action\.yml$|scripts/package-appimage\.sh$|\.github/workflows/ci\.yml)'; then
             echo "desktop=true" >> "$GITHUB_OUTPUT"
             echo "Desktop changes detected."
           else

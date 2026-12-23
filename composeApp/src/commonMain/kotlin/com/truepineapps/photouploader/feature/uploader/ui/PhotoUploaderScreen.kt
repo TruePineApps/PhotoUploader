@@ -106,7 +106,7 @@ private fun FolderContent(
     lazyListState: LazyListState,
     log: Logger,
     modifier: Modifier = Modifier
-){
+) {
     val albumIdToShow = uiState.selectedAlbumId ?: uiState.albumUiStates.first().id
     if (isHorizontalLayout) {
         log.d("FolderContent: Horizontal layout")
