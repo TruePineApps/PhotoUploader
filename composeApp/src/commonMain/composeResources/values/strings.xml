@@ -174,11 +174,9 @@
         For data requests or whitelist removal, contact %1$s at
         [%2$s](mailto:%2$s).
     </string>
-    <string name="disclosure_summary">
-        Photo Uploader accesses your Google account to upload photos and create albums. It reads
-        only content it has created. Your email is used solely to manage access.
-        No data is shared or used for other purposes.
-    </string>
+    <string name="disclosure_summary_1">Your selected photos, including location details, will be uploaded directly to your Google Photos account and organized into albums. In Google Photos, the app reads only the albums and photos it creates.</string>
+    <string name="disclosure_summary_2">Your name, picture, and email address help you verify the active account, and your email is used for app access.</string>
+    <string name="disclosure_summary_3">For the upload, your data is only used on your device or exchanged with Google.</string>
     <string name="legal_loading">Loading legal documents…</string>
     <string name="legal_error_title">Could not load legal documents</string>
     <string name="legal_error_retry">Try again</string>
@@ -194,8 +192,8 @@
 
     <!-- Inline checkboxes (scroll-to-bottom OR check to acknowledge) -->
     <string name="scroll_to_read">Scroll to read before accepting</string>
-    <string name="legal_checkbox_terms">I have read and accept the Terms of Service</string>
-    <string name="legal_checkbox_privacy">I have read and accept the Privacy Policy</string>
+    <string name="legal_checkbox_terms">I accept the Terms of Service</string>
+    <string name="legal_checkbox_privacy">I have read the Privacy Policy</string>
 
     <!-- Backup acknowledgement — shown as a standalone prominent checkbox -->
     <string name="legal_backup_acknowledgement">

@@ -1,23 +1,30 @@
 package com.truepineapps.photouploader.feature.uploader.ui
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PermMedia
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
+import com.truepineapps.photouploader.app.theme.AppTheme
 import com.truepineapps.photouploader.core.presentation.component.ThemedIconButton
 import com.truepineapps.photouploader.core.presentation.design.Dimensions
-import com.truepineapps.photouploader.core.util.normalizeWhitespace
 import com.truepineapps.photouploader.resources.Res
-import com.truepineapps.photouploader.resources.disclosure_summary
+import com.truepineapps.photouploader.resources.disclosure_summary_1
+import com.truepineapps.photouploader.resources.disclosure_summary_2
+import com.truepineapps.photouploader.resources.disclosure_summary_3
 import com.truepineapps.photouploader.resources.no_photos_found
 import com.truepineapps.photouploader.resources.select_photo_folder
 import org.jetbrains.compose.resources.stringResource
@@ -130,8 +137,15 @@ private fun IconBlock(
 
 @Composable
 private fun DisclosureText() {
+    val disclosureText = buildString {
+        append(stringResource(Res.string.disclosure_summary_1))
+        append("\n\n")
+        append(stringResource(Res.string.disclosure_summary_2))
+        append("\n\n")
+        append(stringResource(Res.string.disclosure_summary_3))
+    }
     Text(
-        text = stringResource(Res.string.disclosure_summary).normalizeWhitespace(),
+        text = disclosureText,
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier
@@ -140,4 +154,15 @@ private fun DisclosureText() {
             .padding(bottom = Dimensions.padding_medium),
         textAlign = TextAlign.Center
     )
+}
+
+@Preview(backgroundColor = 0xFFFFFFFF, showBackground = true)
+@Composable
+fun PreviewStartScreenContent() {
+    AppTheme {
+        StartScreenContent(
+            showDirPicker = { },
+            canChooseDirectory = true,
+        )
+    }
 }

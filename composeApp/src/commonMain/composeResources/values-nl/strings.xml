@@ -167,12 +167,9 @@
         Neem voor gegevensverzoeken of verwijdering van de whitelist contact op met
         %1$s via [%2$s](mailto:%2$s).
     </string>
-    <string name="disclosure_summary">
-        Photo Uploader heeft toegang tot je Google-account om foto's te uploaden en albums te maken.
-        De app leest alleen gegevens die door de app zelf zijn gemaakt. Je e-mailadres wordt
-        uitsluitend gebruikt voor toegangsbeheer. Er worden geen gegevens gedeeld of voor
-        andere doeleinden gebruikt.
-    </string>
+    <string name="disclosure_summary_1">Je geselecteerde foto's, inclusief locatiegegevens, worden rechtstreeks geüpload naar je Google Foto's-account en georganiseerd in albums. In Google Foto's leest de app alleen de albums en foto's die de app zelf aanmaakt.</string>
+    <string name="disclosure_summary_2">Je naam, profielfoto en e-mailadres helpen je het actieve account te verifiëren, en je e-mailadres wordt gebruikt voor toegang tot de app.</string>
+    <string name="disclosure_summary_3">Voor de upload worden je gegevens alleen op je apparaat gebruikt of uitgewisseld met Google.</string>
     <string name="legal">Juridisch</string>
     <string name="support_feedback">Ondersteuning en feedback</string>
     <string name="report_issue_body">
@@ -194,8 +191,8 @@
 
     <!-- Inline checkboxes (scroll-to-bottom OR check to acknowledge) -->
     <string name="scroll_to_read">Scroll naar beneden om alles te lezen voordat je akkoord gaat.</string>
-    <string name="legal_checkbox_terms">Ik heb de gebruiksvoorwaarden gelezen en ga hiermee akkoord</string>
-    <string name="legal_checkbox_privacy">Ik heb het privacybeleid gelezen en ga hiermee akkoord</string>
+    <string name="legal_checkbox_terms">Ik accepteer de gebruiksvoorwaarden</string>
+    <string name="legal_checkbox_privacy">Ik heb het privacybeleid gelezen</string>
 
     <!-- Backup acknowledgement — shown as a standalone prominent checkbox -->
     <string name="legal_backup_acknowledgement">

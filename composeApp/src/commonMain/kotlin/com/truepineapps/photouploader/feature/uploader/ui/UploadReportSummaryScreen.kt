@@ -44,7 +44,9 @@ import com.truepineapps.photouploader.foundation.auth.domain.model.UserProfile
 import com.truepineapps.photouploader.resources.Res
 import com.truepineapps.photouploader.resources.albums_to_create
 import com.truepineapps.photouploader.resources.cancel
-import com.truepineapps.photouploader.resources.disclosure_summary
+import com.truepineapps.photouploader.resources.disclosure_summary_1
+import com.truepineapps.photouploader.resources.disclosure_summary_2
+import com.truepineapps.photouploader.resources.disclosure_summary_3
 import com.truepineapps.photouploader.resources.no_cover_photo_selected
 import com.truepineapps.photouploader.resources.photos_to_upload
 import com.truepineapps.photouploader.resources.proceed
@@ -127,8 +129,15 @@ fun UploadSummaryScreen(
 
                 Spacer(modifier = Modifier.height(Dimensions.padding_medium))
 
+                val disclosureText = buildString {
+                    append(stringResource(Res.string.disclosure_summary_1))
+                    append("\n\n")
+                    append(stringResource(Res.string.disclosure_summary_2))
+                    append("\n\n")
+                    append(stringResource(Res.string.disclosure_summary_3))
+                }
                 Text(
-                    text = stringResource(Res.string.disclosure_summary).normalizeWhitespace(),
+                    text = disclosureText,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
