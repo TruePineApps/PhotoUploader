@@ -21,7 +21,8 @@ import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.format
@@ -49,7 +50,7 @@ fun endOfMonthInstant(): Instant = endOfMonth()
     .toInstant()
 
 /** Now as [LocalDateTime] */
-fun now(): LocalDateTime = nowInstant().toLocalDateTime(TimeZone.currentSystemDefault())
+fun now(): LocalDateTime = nowInstant().toLocalDateTime(TimeZoneContext.System.currentTimeZone())
 
 /** Now in UTC milliseconds */
 fun nowMillis(): Long = nowInstant().toEpochMilliseconds()
@@ -70,17 +71,17 @@ fun endOfMonth(): LocalDate {
 
 /** Convert UTC milliseconds to [LocalDateTime] in the default time zone */
 fun ofEpochMilli(utcMillis: Long): LocalDateTime =
-    Instant.fromEpochMilliseconds(utcMillis).toLocalDateTime(TimeZone.currentSystemDefault())
+    Instant.fromEpochMilliseconds(utcMillis).toLocalDateTime(TimeZoneContext.System.currentTimeZone())
 
 /** Convert [LocalDateTime] to UTC milliseconds */
 fun LocalDateTime.toEpochMilli(): Long =
-    toInstant(TimeZone.currentSystemDefault()).toEpochMilliseconds()
+    toInstant(TimeZoneContext.System.currentTimeZone(), TransitionHandler.USE_OFFSET_BEFORE).toEpochMilliseconds()
 
 /** Convert [Instant] to [LocalDateTime] using the default time zone */
-fun Instant.toLocalDateTime(): LocalDateTime = toLocalDateTime(TimeZone.currentSystemDefault())
+fun Instant.toLocalDateTime(): LocalDateTime = toLocalDateTime(TimeZoneContext.System.currentTimeZone())
 
 /** Convert [LocalDate] to [Instant] using the default time zone */
-fun LocalDate.toInstant(): Instant = atStartOfDayIn(TimeZone.currentSystemDefault())
+fun LocalDate.toInstant(): Instant = atStartOfDayIn(TimeZoneContext.System.currentTimeZone())
 
 // endregion
 
@@ -256,8 +257,8 @@ fun LocalDateTime.plus(value: Int, unit: DateTimeUnit): LocalDateTime {
 
         is DateTimeUnit.TimeBased -> {
             // For time-based units, convert to Instant, add, and convert back
-            val timeZone = TimeZone.currentSystemDefault()
-            val instant = this.toInstant(timeZone)
+            val timeZone = TimeZoneContext.System.currentTimeZone()
+            val instant = toInstant(timeZone, TransitionHandler.USE_OFFSET_BEFORE)
             val newInstant = instant.plus(value, unit, timeZone)
             newInstant.toLocalDateTime(timeZone)
         }
