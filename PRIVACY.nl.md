@@ -115,7 +115,7 @@ Onze hostingprovider, Junda B.V., maakt eveneens gebruik van subverwerkers. Somm
 
 ### 7. Contact met de True Pine Apps-website
 
-De App neemt bij het opstarten contact op met `photouploader.truepineapps.com` om te controleren of dit privacybeleid is bijgewerkt en downloadt de nieuwe versie als deze beschikbaar is.
+De App neemt bij het opstarten contact op met `photouploader.truepineapps.com` om te controleren of de privacybeleid of de gebruiksvoorwaarden zijn bijgewerkt en downloadt de nieuwe versies als die beschikbaar zijn.
 Als de controle niet kan worden voltooid vanwege een netwerkprobleem, gaat de App normaal verder en probeert zij de controle bij een latere opstart opnieuw uit te voeren.
 
 Het verzoek bevat geen persoonlijke informatie over uw Google-account of de foto's die u uploadt. Echter, zoals bij elk internetverzoek, worden uw IP-adres en technische verbindingsinformatie verzonden naar onze server.
