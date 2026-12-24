@@ -99,7 +99,7 @@ class PhotoUploaderViewModel(
         // and merge with the stored group-specific properties (isExpanded, isEnabled).
         val groupedAlbumsMap = albumUiStates.groupBy { it.group }
         val currentGroupUiStates = groupedAlbumsMap
-            .map { (groupName, currentAlbumsInGroup) ->
+            .map { [groupName, currentAlbumsInGroup] ->
                 val existingGroupState = groupUiStates.find { it.group == groupName }
                 existingGroupState?.copyWithDerivedStatus(
                     group = groupName,
@@ -750,7 +750,7 @@ class PhotoUploaderViewModel(
         val successfullyUploaded = mutableListOf<Pair<PhotoUiState, String>>()
 
         try {
-            for ((index, photo) in photosToUpload.withIndex()) {
+            for ([index, photo] in photosToUpload.withIndex()) {
                 try {
                     updatePhotoStatus(albumUiState.id, photo.path, UploadStatus.Uploading)
                     log.d("uploadPhotosInAlbum:     Uploading photo ${index + 1}/${photosToUpload.size}: ${photo.name}")
@@ -782,7 +782,7 @@ class PhotoUploaderViewModel(
         uploadedItems: List<Pair<PhotoUiState, String>>,
         accessToken: String,
     ) {
-        val newMediaItems = uploadedItems.map { (photo, token) ->
+        val newMediaItems = uploadedItems.map { [photo, token] ->
             NewMediaItem(
                 description = photo.getDisplayName(),
                 simpleMediaItem = SimpleMediaItem(fileName = photo.name, uploadToken = token)

@@ -37,7 +37,7 @@ class RealJvmEnvironment(private val log: Logger) : JvmEnvironment {
         if (!file.exists()) return emptyMap()
         return try {
             file.readLines().filter { it.contains("=") }.associate { line ->
-                val (key, value) = line.split("=", limit = 2)
+                val [key, value] = line.split("=", limit = 2)
                 key to value.trim('"')
             }
         } catch (e: Exception) {

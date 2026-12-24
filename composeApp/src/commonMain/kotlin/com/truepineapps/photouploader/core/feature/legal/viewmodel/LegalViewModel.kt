@@ -64,7 +64,7 @@ class LegalViewModel(
         _state.value = LegalUiState.Loading
         viewModelScope.launch {
             checkLegalAcceptance(context).fold(
-                onSuccess = { (acceptanceState, content) ->
+                onSuccess = { [acceptanceState, content] ->
                     log.d { "checkAcceptance: state = ${acceptanceState::class.simpleName}" }
                     when (acceptanceState) {
                         LegalAcceptanceState.UpToDate -> _state.value = LegalUiState.Accepted

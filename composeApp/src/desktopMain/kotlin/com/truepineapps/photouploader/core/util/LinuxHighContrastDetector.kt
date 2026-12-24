@@ -77,7 +77,7 @@ object LinuxHighContrastDetector : KoinComponent {
         if (!isLinux()) return false
 
         return try {
-            val (query, value) = runGsettingsBatch(queries) ?: return null
+            val [query, value] = runGsettingsBatch(queries) ?: return null
             query.matches(value)
         } catch (e: Exception) {
             // Any failure (gsettings missing, headless, no D-Bus session, etc.)
@@ -214,7 +214,7 @@ object LinuxHighContrastDetector : KoinComponent {
 
         // Return the first (highest-priority) query that actually succeeded.
         queries.forEachIndexed { i, q ->
-            val (exitCode, value) = resultsByIndex[i] ?: return@forEachIndexed
+            val [exitCode, value] = resultsByIndex[i] ?: return@forEachIndexed
             if (exitCode == 0 && value.isNotBlank()) {
                 return q to value
             }
