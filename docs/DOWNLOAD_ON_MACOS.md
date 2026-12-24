@@ -38,4 +38,4 @@ Verify that your downloaded `.dmg` file was not corrupted or modified in transit
 ## Installation Instructions
 
 1. Open `<actual PhotoUploader-*-macos-*.dmg>` and drag the **Photo Uploader** app icon, on the left side of the window, onto the **Applications** folder on the right side. Doing so will install **Photo Uploader** on your computer.
-2. Double click on the **Photo Uploader** app icon and wait for your mac to verify **Photo Uploader**.
+2. Double-click on the **Photo Uploader** app icon and wait for your Mac to verify **Photo Uploader**.
