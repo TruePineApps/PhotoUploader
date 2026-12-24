@@ -1,9 +1,9 @@
 name: CI
 
-# Docs-only and release-only changes do not need a CI build.
+# Docs-only, php-only, and other workflow changes do not need a CI build.
 # This workflow uses a job-level changed-files filter (the 'changes' job). This ensures the workflow
 # always runs and reports status to required status checks, while skipping heavy tests/build steps
-# when only docs, release.yml, or non-code files change.
+# when only docs, php, release.yml, dco.yml, or non-code files change.
 on:
   push:
     branches: [main]
@@ -22,7 +22,7 @@ env:
   GRADLE_OPTS: -Dorg.gradle.daemon=false -Dorg.gradle.jvmargs=-Xmx3g
 
 jobs:
-  # Detect whether changes affect desktop packaging, buildSrc, or Gradle configuration using native git diff
+  # Detect whether changes affect code, desktop packaging, buildSrc, or Gradle configuration using native git diff
   changes:
     name: Detect changes
     runs-on: ubuntu-24.04
@@ -57,29 +57,30 @@ jobs:
           echo "Changed files:"
           echo "$CHANGED_FILES"
 
-          if echo "$CHANGED_FILES" | grep -qE '^(buildSrc/|desktopApp/|composeApp/src/commonMain/|composeApp/src/desktopMain/|gradle/|gradlew(\.bat)?$|.*\.gradle(\.kts)?$|settings\.gradle(\.kts)?$|gradle\.properties$|.*\.lockfile$|\.github/actions/setup-build/action\.yml$|scripts/package-appimage\.sh$|\.github/workflows/ci\.yml)'; then
-            echo "desktop=true" >> "$GITHUB_OUTPUT"
-            echo "Desktop changes detected."
-          else
-            echo "desktop=false" >> "$GITHUB_OUTPUT"
-            echo "No desktop changes detected."
-          fi
+          CODE_CHANGED="false"
+          LINUX_FORMATS_CHANGED="false"
 
-          if echo "$CHANGED_FILES" | grep -qE '^(buildSrc/|desktopApp/build\.gradle(\.kts)?$|desktopApp/proguard-rules\.pro$|desktopApp/src/main/resources/|composeApp/build\.gradle(\.kts)?$|gradle/|gradlew(\.bat)?$|.*\.gradle(\.kts)?$|settings\.gradle(\.kts)?$|gradle\.properties$|.*\.lockfile$|\.github/actions/setup-build/action\.yml$|\.github/workflows/ci\.yml$|scripts/package-appimage\.sh$)'; then
-            echo "linux_formats=true" >> "$GITHUB_OUTPUT"
-            echo "Linux packaging or dependency configuration changed."
-          else
-            echo "linux_formats=false" >> "$GITHUB_OUTPUT"
-            echo "No Linux packaging or dependency configuration changes."
-          fi
+          for file in $CHANGED_FILES; do
+            # Ignore docs, markdown, php, other workflows, scripts, and signpath
+            if [[ "$file" =~ ^docs/ ]] || [[ "$file" =~ \.md$ ]] || [[ "$file" =~ \.php$ ]] || [[ "$file" =~ ^scripts/ ]] || [[ "$file" =~ ^signpath/ ]] || ([[ "$file" =~ ^\.github/workflows/ ]] && [[ "$file" != ".github/workflows/ci.yml" ]]); then
+              echo "Ignoring change in: $file"
+              continue
+            fi
 
-          if echo "$CHANGED_FILES" | grep -vE '^(docs/|scripts/|signpath/|\.github/workflows/release\.yml|\.github/workflows/dco\.yml|\.github/dependabot\.yml|.*\.md)$' | grep -q .; then
-            echo "code=true" >> "$GITHUB_OUTPUT"
-            echo "Code changes detected."
-          else
-            echo "code=false" >> "$GITHUB_OUTPUT"
-            echo "No code changes detected."
-          fi
+            # Any non-ignored change counts as a code change requiring builds across all versions
+            CODE_CHANGED="true"
+
+            # Check if change affects Gradle, dependencies, build configuration, or ci.yml
+            if [[ "$file" =~ ^gradle/ ]] || [[ "$file" =~ ^buildSrc/ ]] || [[ "$file" =~ \.gradle(\.kts)?$ ]] || [[ "$file" =~ settings\.gradle(\.kts)?$ ]] || [[ "$file" =~ gradle\.properties$ ]] || [[ "$file" =~ \.lockfile$ ]] || [[ "$file" =~ ^gradlew ]] || [[ "$file" == ".github/workflows/ci.yml" ]] || [[ "$file" == ".github/actions/setup-build/action.yml" ]]; then
+              LINUX_FORMATS_CHANGED="true"
+            fi
+          done
+
+          echo "code=$CODE_CHANGED" >> "$GITHUB_OUTPUT"
+          echo "desktop=$CODE_CHANGED" >> "$GITHUB_OUTPUT"
+          echo "linux_formats=$LINUX_FORMATS_CHANGED" >> "$GITHUB_OUTPUT"
+
+          echo "Result: code=$CODE_CHANGED, desktop=$CODE_CHANGED, linux_formats=$LINUX_FORMATS_CHANGED"
 
   # Linux always runs unit tests and packages the .deb installer
   build-linux:
@@ -141,7 +142,8 @@ jobs:
           path: desktopApp/build/compose/binaries/main-release/appimage/*.AppImage
           if-no-files-found: error
           retention-days: 7
-  # Windows and macOS packages run only when config/desktop files change (or on push to main)
+
+  # Windows and macOS packages run only when code/desktop files change
   build-desktop:
     name: Package (${{ matrix.name }})
     needs: changes
