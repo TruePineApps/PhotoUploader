@@ -1,7 +1,9 @@
 <!--
   SignPath Foundation requires a section called "Code signing policy" on the project home page
-  AND on the download/release pages. This text is copied into README.md and this file is copied to
-  the landing page project PhotoUploaderWeb. Keep the quoted sentences as they are.
+  AND on the download/release pages. 
+  This file is the basis for the "Code signing policy" web page in the landing page project 
+  PhotoUploaderWeb. 
+  Keep the quoted sentences as they are.
 -->
 
 ## Code signing policy
@@ -34,8 +36,8 @@ GPG signatures. The public key is published with each release and on our website
 
 ### Privacy policy
 
-With your authorization, Photo Uploader sends photos and authentication data to Google Photos and other Google services. To use the app, you currently need to give us your Google account email address, which we add to the list of approved test users in Google Cloud so the app can access Google Photos. The application checks our server for updates and downloads them when available. No personal information is collected or stored by the application as part of these checks.The app does not send your photos or Google sign-in data to servers controlled by True Pine Apps.
+With your authorization, Photo Uploader sends photos and authentication data to Google Photos and other Google services. To use the app, you currently need to give us your Google account email address, which we add to the list of approved test users in Google Cloud so the app can access Google Photos. 
 
-The application checks our server for updates and downloads them when available. No personal information is collected or stored by the application as part of these checks.
+The application checks our server for updates and downloads them when available. The app does not send your photos or Google sign-in data to servers controlled by True Pine Apps.
 
 For full details, see our [Privacy Policy](PRIVACY.md).

@@ -75,7 +75,7 @@ As a tool developed by **True Pine Apps** in the Netherlands, Photo Uploader is 
 *   **Limited Access:** The app only requests the minimum necessary Google Photos API scopes.
 *   **No Data Harvesting:** We do not collect, store, or sell your photo content or personal metadata.
 
-For full details, see our [Privacy Policy](PRIVACY.md) and [Terms of Service](TERMS.md).
+Our [Privacy Policy](PRIVACY.md) and [Terms of Service](TERMS.md) contain full details.
 
 Disclaimer: This application is not officially affiliated with or endorsed by Google LLC. Google Photos is a trademark of Google LLC.
 
@@ -87,7 +87,7 @@ Disclaimer: This application is not officially affiliated with or endorsed by Go
 - **macOS:** App bundles and `.dmg` disk images are signed with a Developer ID and notarized by Apple.
 - **Linux:** `.deb`, `.rpm`, and `.AppImage` packages and the `SHA256SUMS.txt` checksum list use GPG signatures.
 
-For full details, team responsibilities, and the privacy statement, see our [Code Signing Policy](CODE_SIGNING_POLICY.md).
+Our [Code Signing Policy](CODE_SIGNING_POLICY.md) contains full details.
 
 ---
 
