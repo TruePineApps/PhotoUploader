@@ -115,7 +115,7 @@ Our hosting provider, Junda B.V., also uses subprocessors. Some are US companies
 
 ### 7. Contact with the True Pine Apps Website
 
-The App contacts `photouploader.truepineapps.com` on launch to check whether this Privacy Policy has been updated.
+The App contacts `photouploader.truepineapps.com` on launch to check whether this Privacy Policy has been updated, and downloads the new version when available.
 If the check cannot be completed because of a network issue, the App continues normally and retries the check on a later launch.
 
 The request does not include personal information about your Google account or the photos you upload. However, as with any Internet request, your IP address and technical connection information are transmitted to our server.
