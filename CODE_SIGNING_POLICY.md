@@ -36,8 +36,8 @@ GPG signatures. The public key is published with each release and on our website
 
 ### Privacy policy
 
-With your authorization, Photo Uploader sends photos and authentication data to Google Photos and other Google services. To use the app, you currently need to give us your Google account email address, which we add to the list of approved test users in Google Cloud so the app can access Google Photos. 
+With your authorization, Photo Uploader sends your photos and authentication data to Google Photos and other Google services. To use the app, you currently need to give us your Google account email address, which we add to the list of approved test users in Google Cloud so the app can access Google Photos. 
 
-The application checks our server for updates and downloads them when available. The app does not send your photos or Google sign-in data to servers controlled by True Pine Apps.
+The App contacts `photouploader.truepineapps.com` on launch to check whether the Privacy Policy or the Terms of Service have been updated, and downloads the new versions when available. The app does not send your photos or Google sign-in data to servers controlled by True Pine Apps.
 
 For full details, see our [Privacy Policy](PRIVACY.md).
